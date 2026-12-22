@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#live-demo"><img src="https://img.shields.io/badge/Live%20Demo-Try%20it%20now-0A0A0A?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" /></a>
+  <a href="https://tarhfam-studio.vercel.app"><img src="https://img.shields.io/badge/Live%20Demo-Try%20it%20now-0A0A0A?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" /></a>
   &nbsp;
   <a href="https://github.com/salehsarlak/Nation-Modern-Tsk-Manager-/stargazers"><img src="https://img.shields.io/github/stars/salehsarlak/Nation-Modern-Tsk-Manager-?style=for-the-badge&logo=github&color=0A0A0A" alt="Stars" /></a>
   &nbsp;
@@ -57,9 +57,9 @@ Tarhfam Studio is built for clarity and calm focus — a beautiful, keyboard-fir
 
 ## Live Demo
 
-> The production preview will appear here after deployment.
+**→ [https://tarhfam-studio.vercel.app](https://tarhfam-studio.vercel.app)**
 
-**→ [Open Live Demo](#)** *(link will be updated after Vercel deploy)*
+Open the live production build, explore the demo workspace, and experience the calm interface.
 
 ---
 
