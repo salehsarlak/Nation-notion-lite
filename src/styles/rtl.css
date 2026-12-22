@@ -1,0 +1,178 @@
+/* ============================================================
+   RTL + Persian font adjustments
+   ============================================================ */
+
+/* Apply IRANYekanX as the app font, keeping Geist for Latin brand wordmarks */
+html[dir='rtl'] body {
+  font-family:
+    'IRANYekanX',
+    'Geist',
+    system-ui,
+    -apple-system,
+    sans-serif;
+  font-feature-settings: normal;
+}
+html[dir='rtl'] button,
+html[dir='rtl'] input,
+html[dir='rtl'] select,
+html[dir='rtl'] textarea {
+  font-family: 'IRANYekanX', 'Geist', system-ui, sans-serif;
+}
+html[dir='rtl'] .brand-text,
+html[dir='rtl'] .ws-name,
+html[dir='rtl'] .brand,
+html[dir='rtl'] .logo {
+  direction: ltr;
+  font-family: 'Geist', system-ui, sans-serif;
+}
+
+/* Shell / main direction */
+html[dir='rtl'] .main {
+  direction: rtl;
+}
+html[dir='rtl'] .side {
+  direction: rtl;
+  border-right: 0;
+  border-left: 1px solid var(--border);
+}
+html[dir='rtl'] .crumbs .sep {
+  transform: scaleX(-1);
+}
+html[dir='rtl'] .auth-c,
+html[dir='rtl'] .auth-top {
+  direction: rtl;
+}
+html[dir='rtl'] .num {
+  direction: ltr;
+  unicode-bidi: embed;
+}
+html[dir='rtl'] .input,
+html[dir='rtl'] input,
+html[dir='rtl'] textarea {
+  text-align: right;
+}
+
+/* Sidebar items: keep icon and label on one horizontal row, label takes remaining width */
+html[dir='rtl'] .sitem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-align: right;
+  gap: 9px;
+}
+html[dir='rtl'] .sitem .trunc {
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: right;
+  direction: rtl;
+}
+html[dir='rtl'] .sitem .ct,
+html[dir='rtl'] .sitem .sdot,
+html[dir='rtl'] .sitem .hov {
+  margin-left: 0;
+  margin-right: auto;
+}
+html[dir='rtl'] .sitem .fav {
+  margin-left: 4px;
+  margin-right: 4px;
+}
+html[dir='rtl'] .sub {
+  padding-left: 0;
+  padding-right: 14px;
+  margin-left: 0;
+  margin-right: 8px;
+  border-left: 0;
+  border-right: 1px solid var(--border);
+}
+html[dir='rtl'] .sgroup-h {
+  text-align: right;
+  letter-spacing: 0;
+}
+html[dir='rtl'] .ws {
+  text-align: right;
+  justify-content: flex-start;
+}
+html[dir='rtl'] .ws-name {
+  text-align: left;
+}
+
+/* Other directional flips */
+html[dir='rtl'] .side-top .row {
+  flex-direction: row;
+}
+html[dir='rtl'] .topbar {
+  direction: rtl;
+}
+html[dir='rtl'] .ph .acts {
+  margin-left: 0;
+}
+html[dir='rtl'] .srow .row {
+  margin-left: 0;
+}
+
+/* Mobile off-canvas sidebar slides in from the right in RTL */
+@media (max-width: 900px) {
+  html[dir='rtl'] .side {
+    left: auto;
+    right: 0;
+    border-left: 0;
+    border-right: 0;
+    transform: translateX(100%);
+  }
+  html[dir='rtl'] .shell.mnav .side {
+    transform: none;
+  }
+}
+
+/* Collapsed sidebar: hide all text, center icons, compact workspace logo */
+.shell.collapsed .sitem {
+  justify-content: center !important;
+  padding: 0 !important;
+  gap: 0 !important;
+}
+.shell.collapsed .sitem .trunc,
+.shell.collapsed .sitem .ct,
+.shell.collapsed .sitem .ct.hide-m {
+  display: none !important;
+}
+.shell.collapsed .side-top .ws {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+.shell.collapsed .ws-name {
+  display: none !important;
+}
+
+/* RTL tooltip flip for right-positioned tooltips */
+html[dir='rtl'] [data-tip-pos='right']:hover::after,
+html[dir='rtl'] [data-tip-pos='right']:focus-visible::after {
+  left: auto;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
+}
+
+/* Tables in RTL: keep headings on one line and align right */
+.perm-t th {
+  white-space: nowrap;
+}
+.perm-t td {
+  white-space: nowrap;
+}
+html[dir='rtl'] .perm-t {
+  direction: rtl;
+}
+html[dir='rtl'] .perm-t th,
+html[dir='rtl'] .perm-t td {
+  text-align: right !important;
+}
+html[dir='rtl'] .perm-t th:first-child,
+html[dir='rtl'] .perm-t td:first-child {
+  padding-left: 0 !important;
+  padding-right: 14px !important;
+}
+html[dir='rtl'] .perm-t th:last-child,
+html[dir='rtl'] .perm-t td:last-child {
+  padding-right: 0 !important;
+  padding-left: 14px !important;
+}
