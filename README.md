@@ -1,86 +1,183 @@
-# Tarhfam Studio
+<p align="center">
+  <img src="public/favicon.svg" width="72" height="72" alt="Tarhfam Studio" />
+</p>
 
-A calm, structured project management workspace: home dashboard, inbox, my tasks, projects with
-board / list / table / calendar / timeline / files views, members, teams, activity and settings.
+<h1 align="center">Tarhfam Studio</h1>
 
-Built with plain JavaScript ES modules and CSS, bundled by [Vite](https://vite.dev). There is no
-UI framework and no runtime dependency.
+<p align="center">
+  <strong>A calm, structured project management workspace for modern teams.</strong><br/>
+  Home · Inbox · My Tasks · Projects · Board · List · Table · Calendar · Timeline · Files · Teams · Activity
+</p>
 
-![Tarhfam Studio home dashboard](docs/preview.png)
+<p align="center">
+  <a href="#live-demo"><img src="https://img.shields.io/badge/Live%20Demo-Try%20it%20now-0A0A0A?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" /></a>
+  &nbsp;
+  <a href="https://github.com/salehsarlak/Nation-Modern-Tsk-Manager-/stargazers"><img src="https://img.shields.io/github/stars/salehsarlak/Nation-Modern-Tsk-Manager-?style=for-the-badge&logo=github&color=0A0A0A" alt="Stars" /></a>
+  &nbsp;
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0A0A0A?style=for-the-badge" alt="MIT License" /></a>
+</p>
 
-## Getting started
+<p align="center">
+  <img src="docs/preview.png" alt="Tarhfam Studio — Home Dashboard" width="100%" />
+</p>
 
-Requires Node.js 18 or newer (`.nvmrc` pins 22).
+---
+
+## Why Tarhfam Studio?
+
+Most project tools feel either **cluttered** or **rigid**.  
+Tarhfam Studio is built for clarity and calm focus — a beautiful, keyboard-first workspace that stays out of your way while giving you powerful views of your work.
+
+- **Zero framework bloat** — Pure ES modules + CSS, bundled by Vite. Lightning-fast, tiny footprint.
+- **Multiple perspectives** — Switch between Board, List, Table, Calendar, Timeline and Files without losing context.
+- **Thoughtful design system** — Consistent spacing, refined typography, dark/light themes, and careful micro-interactions.
+- **Ready for real teams** — Members, teams, activity feed, inbox, favorites, search, command palette, and rich task drawers.
+
+---
+
+## Features
+
+| Area | What you get |
+|------|--------------|
+| **Home** | Personalized dashboard with overview of work and activity |
+| **Inbox** | Central place for incoming items and notifications |
+| **My Tasks** | Focused personal task list |
+| **Projects** | Full project workspaces with multiple views |
+| **Board** | Classic kanban with drag-and-drop |
+| **List / Table** | Dense, scannable task views |
+| **Calendar & Timeline** | Time-based planning |
+| **Files** | Project file overview |
+| **Teams & Members** | Collaboration and roles |
+| **Command Palette** | Fast keyboard navigation |
+| **Task Drawer** | Rich task details, subtasks, comments-ready structure |
+| **Settings** | Theme, preferences, and workspace controls |
+| **i18n-ready** | Built-in internationalization support |
+
+---
+
+## Live Demo
+
+> The production preview will appear here after deployment.
+
+**→ [Open Live Demo](#)** *(link will be updated after Vercel deploy)*
+
+---
+
+## Quick Start
+
+**Requirements:** Node.js 18+ (`.nvmrc` pins Node 22)
 
 ```bash
+# Clone
+git clone https://github.com/salehsarlak/Nation-Modern-Tsk-Manager-.git
+cd Nation-Modern-Tsk-Manager-
+
+# Install
 npm install
-npm run dev       # http://localhost:5173 with hot reload
-npm run build     # production build in dist/
-npm run preview   # serve the production build locally
-npm run lint      # ESLint
-npm run format    # Prettier
+
+# Develop
+npm run dev          # → http://localhost:5173
+
+# Production build
+npm run build
+npm run preview
 ```
 
-## Project structure
+### Scripts
+
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start Vite dev server with HMR |
+| `npm run build` | Production build → `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | ESLint |
+| `npm run format` | Prettier write |
+| `npm run format:check` | Prettier check |
+
+---
+
+## Architecture
+
+Clean layered design — dependencies always point downward:
 
 ```
-index.html              HTML entry; loads src/main.js
-public/favicon.svg      brand mark
-vite.config.js          Vite config, including the Lucide icon-subset plugin
-eslint.config.js        lint rules (ESLint flat config); formatting by Prettier (.prettierrc.json)
-.github/workflows/      CI: lint, format check, build
-docs/preview.png        README screenshot
-src/
-  main.js               entry: imports styles and modules, then boots the app
-  styles/
-    index.css           imports every stylesheet in cascade order
-    tokens.css          colours, spacing, type, radius, the shared --gutter
-    base.css  components.css  shell.css  panels.css  overlays.css  states.css  motion.css  responsive.css
-    views/              list, board, table, calendar, timeline, projects & files
-    pages/              settings, auth & onboarding
-  core/                 utilities, constants, icons, store (state + lookups), theme
-  data/seed.js          demo workspace data
-  ui/                   shared render helpers, toasts, the select dropdown
-  shell/                render loop and router, sidebar/topbar layout, skeletons, view engine
-  components/           task list renderer
-  pages/                one module per route
-  views/                project views: board, table, calendar, timeline, files, overview
-  overlays/             task drawer, modals, popovers, context menu, command palette
-  features/             teams, subtasks, archive (rendering)
-  actions/              user actions, event wiring, keyboard shortcuts, drag and drop
+core/ + data/          → pure utilities, store, constants, seed data
+ui/ + shell/           → render helpers, layout, router, view engine
+components/ pages/     → pages and shared UI pieces
+views/ overlays/       → project views + drawers, modals, palette
+features/              → teams, subtasks, archive
+actions/               → all user interactions, keyboard, drag-drop
 ```
 
-### Layers
+**Key conventions:**
 
-Dependencies point downward:
+- Pages and views are pure functions that return HTML from the store (`S`)
+- Interactions use `data-a="actionName"` — a single event bus handles everything
+- Layout uses a shared `--gutter` token so every edge lines up perfectly
+- Icons via Lucide with a custom Vite plugin that only bundles used icons
+- No runtime UI framework — just modern vanilla JavaScript
 
-1. `core/` and `data/` depend on nothing else in the app.
-2. `ui/`, `shell/`, `components/`, `pages/`, `views/`, `overlays/` and `features/` render HTML from state.
-3. `actions/` change state and re-render. Each action module registers its handlers on the
-   shared action table (`A`) when it loads, so `main.js` imports them after `actions/actions.js`.
+---
 
-## Conventions
+## Tech Stack
 
-- **Rendering:** each page or view is a function that returns an HTML string from the store
-  (`S`). `render()` rebuilds the shell and keeps focus and scroll positions.
-- **Interactions:** elements declare `data-a="actionName"`. `actions/events.js` delegates the
-  click to `A.actionName`. Inputs use `data-in`, blur handlers use `data-blur`.
-- **Layout:** every page edge uses `var(--gutter)`, so the breadcrumb, page header, toolbar,
-  list, table and board start on the same line.
-- **Dropdowns:** write a normal `<select class="select">`. `ui/select.js` renders it as the
-  design-system menu and keeps the native element as the source of truth.
-- **Icons:** call `ic('name')` with any [Lucide](https://lucide.dev) icon name. The
-  `virtual:icons` plugin bundles only the icons the source uses.
+- **Runtime** — Vanilla JavaScript (ES Modules)
+- **Build** — [Vite](https://vite.dev) 6
+- **Icons** — [Lucide](https://lucide.dev) (tree-shaken)
+- **Styling** — Custom design tokens + modular CSS
+- **Lint / Format** — ESLint 9 + Prettier
+- **CI** — GitHub Actions (lint → format check → build)
+- **Deploy** — Vercel (zero-config via `vercel.json`)
 
-## Continuous integration
+---
 
-Every push and pull request runs lint, the format check and a production build
-(`.github/workflows/ci.yml`).
+## Project Structure
 
-## Deploy
+```text
+├── index.html
+├── public/
+│   ├── favicon.svg
+│   └── fonts/                 # IRANYekanX (Persian support)
+├── src/
+│   ├── main.js                # Entry point
+│   ├── core/                  # Store, utils, theme, i18n, icons
+│   ├── data/seed.js           # Demo workspace
+│   ├── shell/                 # Layout, router, view engine
+│   ├── pages/                 # Route-level screens
+│   ├── views/                 # Board, table, calendar, timeline…
+│   ├── overlays/              # Drawer, modals, command palette
+│   ├── components/            # Shared renderers
+│   ├── features/              # Teams, subtasks, archive
+│   ├── actions/               # Event wiring, keyboard, DnD
+│   ├── ui/                    # Select, toasts, helpers
+│   └── styles/                # Design system + view styles
+├── docs/preview.png
+├── vercel.json
+└── package.json
+```
 
-`vercel.json` builds with Vite and serves `dist/`.
+---
+
+## Contributing
+
+Contributions are welcome. Please:
+
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/amazing-idea`)
+3. Commit with clear messages
+4. Open a Pull Request
+
+All PRs run the full CI pipeline (lint + format + build).
+
+---
 
 ## License
 
 [MIT](LICENSE) © 2026 Tarhfam Studio
+
+---
+
+<p align="center">
+  Built with care for people who value calm focus and beautiful tools.<br/>
+  <sub>If this project helps you, consider giving it a ⭐ — it means a lot.</sub>
+</p>
